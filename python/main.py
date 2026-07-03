@@ -1,6 +1,7 @@
 '''
 cd "__DIR__" && ./run.sh
-# ↑ ジャッジ忠実(PyPy/標準ライブラリのみ)。sortedcontainers や ACL が要る時は ./run_local.sh
+# ↑ samples-<問題>/ (N.in / N.ans) をこのフォルダに置いてから実行（.ans は自動で .out に変換される）。
+#   ジャッジ忠実(PyPy/標準ライブラリのみ)。sortedcontainers や ACL が要る時は ./run_local.sh
 '''
 
 import sys
@@ -112,6 +113,48 @@ class BFS:
         return D
 
 
+class Graph:
+    """無向グラフ。AtCoderの1-indexed入力をそのまま add(u, v) に渡す（内部で0-indexed化）。
+    g = Graph(N) → ループで g.add(u, v) → g.bfs(1) / g.dfs(1)"""
+
+    def __init__(self, n):
+        self.n = n
+        self.adj = [[] for _ in range(n)]
+
+    def add(self, u, v):
+        """辺 (u, v) を両方向に張る。u, v は1-indexed"""
+        u -= 1
+        v -= 1
+        self.adj[u].append(v)
+        self.adj[v].append(u)
+
+    def bfs(self, *starts):
+        """多点BFS。starts はスタート頂点の番号（1-indexed）。
+        g.bfs(1) → 頂点1から各頂点への最短距離。g.bfs(1, 3) → 頂点1と3の多点スタート。
+        戻り値 D は0-indexed（頂点vの距離は D[v-1]、未到達は BFS.INF）"""
+        return BFS.graph(self.adj, [s - 1 for s in starts], self.n)
+
+    def dfs(self, start):
+        """反復DFS（行きがけ順）。start は1-indexed。
+        戻り値 (order, par): order は訪問順の頂点番号(1-indexed)リスト、
+        par は0-indexedの親配列（根と未到達は -1）"""
+        s = start - 1
+        par = [-1] * self.n
+        visited = [False] * self.n
+        visited[s] = True
+        order = []
+        stack = [s]
+        while stack:
+            v = stack.pop()
+            order.append(v + 1)
+            for u in self.adj[v]:
+                if not visited[u]:
+                    visited[u] = True
+                    par[u] = v
+                    stack.append(u)
+        return order, par
+
+
 def output(a):
     return sys.stdout.write(a)
 def Yes():
@@ -120,6 +163,12 @@ def No():
     return output("".join("No") + "\n")
 def Print(a):
     return output("".join(a) + "\n")
+def OR(a, b):
+    return a | b
+def AND(a, b):
+    return a & b
+def XOR(a, b):
+    return a ^ b
 def two_pointers(l, r, A):
     return A[r+1] - A[l]
 

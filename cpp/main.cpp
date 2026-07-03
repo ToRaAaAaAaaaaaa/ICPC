@@ -10,6 +10,8 @@ int main() {
 
 /*
 === problem <X> ===
-# compile & test（コンパイル成功時だけ oj t が走る。コピペ1回でOK）
-g++ -std=gnu++20 -O2 -I "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/include" -o "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>/a.out" "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>/main.cpp" && oj t -c "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>/a.out" -d "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>/tests/"
+# ひと発: コンパイル + サンプル照合（samples-<X>/ をこのフォルダに置いてから）
+cd "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>" && ./run.sh
+# コンパイルのみ
+g++ -std=gnu++20 -O2 -I "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/include" -o "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>/a.out" "$HOME/Library/Preferences/atcoder-cli-nodejs/icpc2026/cpp/<X>/main.cpp"
 */

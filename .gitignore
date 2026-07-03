@@ -1,0 +1,6 @@
+# 生成物・一時ファイル
+a.out
+.tests-oj/
+__pycache__/
+*.pyc
+.DS_Store
