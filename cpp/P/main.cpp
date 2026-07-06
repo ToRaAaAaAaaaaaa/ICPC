@@ -303,6 +303,29 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     // TODO
+
+    while(true){
+        int num;
+        cin >> num;
+        if(num == 0)  return 0;
+
+        bool two = false, one = false;
+        int max = 0;
+        for(int i = 0; i < num; i++){
+            int c;
+            cin >> c;
+            if(c > max)  max = c;
+            if(c == 2)  two = true;
+            else if(c == 1)  one = true;
+        }
+
+        if(two)  cout << 2 << endl;
+        else if(one)  cout << 1 << endl;
+        else  cout << max << endl;
+
+
+    }
+
     return 0;
 }
 

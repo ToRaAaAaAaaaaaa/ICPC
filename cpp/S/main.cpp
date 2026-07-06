@@ -303,6 +303,31 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
     // TODO
+
+    while(true){
+        ll s, k;
+        cin >> s >> k;
+
+        if(s == 0)  return 0;
+
+        if(k <= s*s){
+            ll A = 1;
+            ll B = -2*s;
+            ll C = k-1;
+            ll a = (-B-sqrt(B*B-(4*A*C)))/2*A;
+            if(-a*a+2*a*s+1 == k)  cout << s << endl;
+            else if((k+(a*a)-2*a*s+1)%2 == 0)  cout << a+1 << endl;
+            else  cout << (k+(a*a)-2*a*s+1+1)/2 << endl;
+        }
+        else{
+            ll a = (k-(s*s)-1)/2*s;
+            if(s*s+2*a*s+1 == k)  cout << s << endl;
+            else if(k-(s*s+2*a*s+1)%2 != 0)  cout << s+a+1 << endl;
+            else  cout << (k-(s*s+2*a*s+1))/2 << endl;
+        }
+    }
+
+
     return 0;
 }
 

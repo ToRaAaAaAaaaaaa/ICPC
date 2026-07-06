@@ -560,3 +560,5 @@ def nextstr(n):
     return [next(_it).decode() for _ in range(n)] # 文字列を n 個
 data = _data
 num = 0
+while True:
+    n, d = int(data[num])

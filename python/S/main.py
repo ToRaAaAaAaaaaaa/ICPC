@@ -4,12 +4,14 @@ cd "/Users/tora/Library/Preferences/atcoder-cli-nodejs/icpc2026/python/S" && ./r
 #   ジャッジ忠実(PyPy/標準ライブラリのみ)。sortedcontainers や ACL が要る時は ./run_local.sh
 '''
 
+from argparse import ONE_OR_MORE
 import sys
 from collections import deque, defaultdict, Counter
 from heapq import heappop, heappush, heapify
 from bisect import bisect_left, bisect_right, insort
 from itertools import permutations, combinations, product, accumulate
 import math
+from tkinter import N
 
 sys.setrecursionlimit(1 << 20)   # 再帰を書くなら。基本は反復推奨（PyPyは深い再帰に弱い）
 INF = 1 << 60
@@ -560,3 +562,40 @@ def nextstr(n):
     return [next(_it).decode() for _ in range(n)] # 文字列を n 個
 data = _data
 num = 0
+while True:
+    n = int(data[num]);num += 1
+    JEM = []
+    ZERO = []
+    BUY = defaultdict(int)
+    ALL = []
+    for i in range(n):
+        a, b = int(data[num]), int(data[num+1]);num += 2
+        if b > 0:
+            JEM.append([a, b])
+        else:
+            ZERO.append([a, b])
+        BUY[a] += 1
+        ALL.append([a, b])
+    JEM.sort()
+    ZERO.sort()
+    ALL.sort(reverse=True)
+    L = JEM + ZERO
+    J = 0
+    ans = 0
+    P = 0
+    for i in range(n):
+        if BUY[L[i][0]] > 0:
+            ans += L[i][0]
+            BUY[L[i][0]] -= 1
+            J += L[i][1]
+            while J > 0:
+                if BUY[ALL[P][0]] == 0:
+                    P += 1
+                else:
+                    J -= 1
+                    BUY[ALL[P][0]] -= 1
+                    if BUY[ALL[P][0]] == 0:
+                        P += 1
+    output("".join(str(ans)) + "\n")
+            
+

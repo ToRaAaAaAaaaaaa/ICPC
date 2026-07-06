@@ -1,15 +1,17 @@
 '''
-cd "/Users/tora/Library/Preferences/atcoder-cli-nodejs/icpc2026/python/T" && ./run.sh
+cd "/Users/tora/Library/Preferences/atcoder-cli-nodejs/icpc2026/python/S" && ./run.sh
 # ↑ samples-<問題>/ (N.in / N.ans) をこのフォルダに置いてから実行（.ans は自動で .out に変換される）。
 #   ジャッジ忠実(PyPy/標準ライブラリのみ)。sortedcontainers や ACL が要る時は ./run_local.sh
 '''
 
+from argparse import ONE_OR_MORE
 import sys
 from collections import deque, defaultdict, Counter
 from heapq import heappop, heappush, heapify
 from bisect import bisect_left, bisect_right, insort
 from itertools import permutations, combinations, product, accumulate
 import math
+from tkinter import N
 
 sys.setrecursionlimit(1 << 20)   # 再帰を書くなら。基本は反復推奨（PyPyは深い再帰に弱い）
 INF = 1 << 60
@@ -560,3 +562,60 @@ def nextstr(n):
     return [next(_it).decode() for _ in range(n)] # 文字列を n 個
 data = _data
 num = 0
+while True:
+    n = int(data[num]);num += 1
+    if n == 0:
+        break
+    JEM = []
+    ZERO = []
+    BUY = defaultdict(int)
+    ALL = []
+    subALL = []
+    for i in range(n):
+        a, b = int(data[num]), int(data[num+1]);num += 2
+        if b > 0:
+            JEM.append([a, b])
+        else:
+            ZERO.append([a, b])
+        BUY[a] += 1
+        ALL.append([a, b])
+        subALL.append([b, a])
+    JEM.sort()
+    ZERO.sort()
+    ALL.sort(reverse=True)
+    subALL.sort(reverse=True)
+    L = JEM + ZERO
+    # output(" ".join(map(str, L)) + "\n")
+    # output(" ".join(map(str, ALL)) + "\n")
+    # output(" ".join(map(str, subALL)) + "\n")
+    J = 0
+    ans = 0
+    P = 0
+    sP = 0
+    for i in range(n):
+        if BUY[L[i][0]] > 0:
+            ans += L[i][0]
+            BUY[L[i][0]] -= 1
+            J += L[i][1]
+            flag = False
+            while J > 0 and P < n and sP < n and flag == False:
+                if BUY[ALL[sP][1]] == 0:
+                    sP += 1
+                else:
+                    J -= 1
+                    BUY[subALL[sP][1]] -= 1
+                    J += subALL[sP][0]
+                    sP += 1
+                    while J > 0 and P < n:
+                        flag = True
+                        if BUY[ALL[P][1]] == 0:
+                            P += 1
+                        else:
+                            J -= 1
+                            BUY[ALL[P][0]] -= 1
+                            J += ALL[P][1]
+                            P += 1
+
+    output("".join(str(ans)) + "\n")
+            
+

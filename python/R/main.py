@@ -560,3 +560,39 @@ def nextstr(n):
     return [next(_it).decode() for _ in range(n)] # 文字列を n 個
 data = _data
 num = 0
+while True:
+    n = int(data[num]);num += 1
+    if n == 0:
+        break
+    D = list(int(data[num+i]) for i in range(n)); num +=n
+    # output(" ".join(map(str, D)) + "\n")
+    p = 0
+    out = 0
+    while p < n-1:
+        if D[p] < D[p+1]:
+            # print("fa")
+            H = D[p]
+            W = []
+            nH = 1001
+            flag = False
+            for i in range(p+1, n):
+                if D[i] > H:
+                    W.append(D[i])
+                    if nH > D[i]:
+                        nH = D[i]
+                        np = i
+                else:
+                    H = max(H, D[i])
+                    p = i
+                    for w in W:
+                        out += (w - H)
+                    flag = True
+                    break
+            if flag == False and i == n-1:
+                for i in range(p+1, np):
+                    out += (W[i - (p+1)] - nH)
+                p = np
+        else:
+            p += 1
+        # print(out)
+    output("".join(str(out)) + "\n")
